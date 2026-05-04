@@ -1,0 +1,84 @@
+# Predicting IPL Match Outcomes Using Match-Level Features
+
+## Project Overview
+This project analyzes historical Indian Premier League (IPL) cricket data and builds machine learning classification models to predict whether `team1` wins a match. The project uses match-level variables such as teams, venue, city, season, toss winner, toss decision, and Duckworth-Lewis adjustment status.
+
+## Business / Analytics Question
+Can IPL match outcomes be predicted using pre-match and match-context variables such as team names, venue, toss outcome, and toss decision?
+
+## Dataset Files
+- `data/matches.csv`: Match-level IPL data with season, teams, venue, toss result, and winner.
+- `data/deliveries.csv`: Ball-by-ball delivery data used for exploratory analysis, including batsmen, bowlers, runs, wickets, overs, and extras.
+
+## Target Variable
+The target variable is:
+
+```python
+team1_win = 1 if winner == team1 else 0
+```
+
+This converts the project into a binary classification problem.
+
+## Features Used
+- Season
+- City
+- Team 1
+- Team 2
+- Venue
+- Toss decision
+- Whether toss winner was team1
+- Whether toss winner was team2
+- Duckworth-Lewis applied status
+
+## Models Compared
+- Logistic Regression
+- Decision Tree Classifier
+- Random Forest Classifier
+- K-Nearest Neighbors
+
+## Key Results
+The models performed modestly, with test accuracy around 50%-53%. This suggests that match-level pre-game variables alone do not fully explain IPL outcomes. The result is useful because it shows that cricket match outcomes are highly uncertain and may require richer features such as player form, innings scores, batting order, bowling strength, player availability, and recent team performance.
+
+## Main Takeaway
+The project demonstrates a complete analytics workflow: data cleaning, exploratory data analysis, feature engineering, predictive modeling, model evaluation, and business interpretation. The most important insight is that toss and venue variables alone are not strong enough predictors, so future models should include player-level and recent performance features.
+
+## Repository Structure
+```text
+ISOM835_IPL_Project/
+│
+├── data/
+│   ├── matches.csv
+│   └── deliveries.csv
+│
+├── figures/
+│   ├── matches_by_season.png
+│   ├── top_team_wins.png
+│   ├── toss_decision_distribution.png
+│   ├── toss_winner_match_win_rate.png
+│   ├── model_accuracy_comparison.png
+│   ├── top_batsmen_runs.png
+│   └── top_bowlers_wickets.png
+│
+├── IPL_Match_Winner_Prediction.ipynb
+├── model_results.csv
+├── classification_reports.json
+├── data_profile.json
+├── requirements.txt
+└── README.md
+```
+
+## How to Run
+1. Open `IPL_Match_Winner_Prediction.ipynb` in Google Colab or Jupyter Notebook.
+2. Upload the `data` folder or mount the repository.
+3. Run all cells from top to bottom.
+4. Review model results and generated visualizations.
+
+## Tools Used
+- Python
+- pandas
+- numpy
+- matplotlib
+- scikit-learn
+
+## Author
+Replace this with your name.
